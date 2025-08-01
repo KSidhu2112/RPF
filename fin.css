@@ -1,0 +1,438 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+:root {
+    --primary: #2C3E50;
+    --secondary: #3498DB;
+    --accent: #E74C3C;
+    --light: #ECF0F1;
+}
+body {
+    background-color: var(--light);
+}
+.navbar {
+    background-color: var(--primary);
+    padding: 1rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar h1 {
+    color: white;
+}
+.nav-container {
+    position: relative;
+}
+.cross-btn {
+    font-size: 24px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: white;
+    transition: transform 0.3s;
+}
+.cross-btn:hover {
+    transform: scale(1.2);
+}
+.menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--primary);
+    border: 1px solid white;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1001;
+}
+.menu.active {
+    display: flex;
+}
+.auth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+.auth-btn {
+    padding: 0.5rem 1.5rem;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+.auth-btn:hover {
+    background: white;
+    color: var(--primary);
+}
+.btn_h {
+    padding: 0.5rem 1rem;
+    background: transparent;
+    color: white;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+.btn_h:hover {
+    background-color: var(--secondary);
+}
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(https://img.freepik.com/premium-photo/world-food-day-celebrating-global-food-sustainability_1164885-8095.jpg);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 2rem;
+}
+.hero-content {
+    max-width: 800px;
+}
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+.donation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 4rem 2rem;
+    max-width: 100%;
+    margin: 0 auto;
+    /* background: url(https://img.freepik.com/free-vector/tiny-people-standing-near-box-donation-food-delivery-volunteers-giving-healthy-grocery-goods-charity-flat-vector-illustration-social-support-humanitarian-help-community-sharing-concept_74855-21023.jpg) no-repeat center center; */
+    background-size: cover;
+    border-radius: 10px;
+}
+.donation-card {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.donation-card:hover {
+    transform: translateY(-10px);
+}
+.icon {
+    font-size: 3rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+}
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--secondary);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.btn:hover {
+    background-color: var(--accent);
+}
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.modal-header h3 {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+.close {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s;
+}
+.close:hover {
+    color: var(--accent);
+}
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+.auth-footer {
+    margin-top: 1rem;
+    text-align: center;
+    color: #666;
+}
+.auth-footer a {
+    color: var(--secondary);
+    text-decoration: none;
+    margin-left: 0.5rem;
+}
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+.payment-options {
+    margin-top: 20px;
+    text-align: center;
+}
+.payment-options button {
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    width: 200px;
+}
+.payment-options button:hover {
+    background-color: #45a049;
+}
+.payment-details {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+.qr-code {
+    width: 200px;
+    height: 200px;
+    margin: 15px auto;
+    background-color: #fff;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.contact-info {
+    margin-top: 15px;
+    text-align: center;
+}
+.contact-info p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+.back-button {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.back-button:hover {
+    background-color: #5a6268;
+}
+#success-message {
+    display: none;
+    text-align: center;
+    color: green;
+    margin: 20px 0;
+    font-weight: bold;
+}
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2rem;
+    }
+    .donation-grid {
+        grid-template-columns: 1fr;
+    }
+    .auth-buttons {
+        gap: 0.5rem;
+    }
+    .auth-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+footer {
+    background-color: var(--primary);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.footer-content p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+.social-links a {
+    color: white;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+}
+.social-links a:hover {
+    color: var(--accent);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Style for the about section container */
+.about {
+    max-width: 100%; /* Limits width for readability */
+    height: 100%;
+    margin: 0 auto; /* Centers the section horizontally */
+    padding: 50px; /* Adds inner spacing */
+    background-color: #7e7777; /* Light gray background */
+     /* Rounded corners */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+/* Style for the paragraph inside the section */
+.about p {
+    font-family: Arial, sans-serif; /* Clean, readable font */
+    font-size: 16px; /* Comfortable text size */
+    line-height: 1.6; /* Increased line spacing for readability */
+    color: white /* Dark gray text for contrast */
+    margin: 0; /* Removes default margin */
+    padding: 10px; /* Adds padding inside the paragraph */
+    text-align: justify; /* Justifies text for a polished look */
+}
+
+/* Optional hover effect for interactivity */
+.about:hover {
+    background-color: #9bafb4; /* Slightly darker on hover */
+    transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+
+
+
+.about-us {
+    /* Center the entire section vertically and horizontally */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    
+    /* Optional: Set a minimum height to ensure it takes up full viewport */
+    min-height: 50vh;
+    
+    /* Optional: Add some padding */
+    padding: 20px;
+    
+    /* Optional: Add max-width for better readability */
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Style the heading 1 */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Style the heading 3 */
+h3 {
+    text-align: center;
+    margin-bottom: 30px;
+    line-height: 1.5; /* Improves readability */
+}
+
+/* Style the button */
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #007bff; /* Blue color - you can change this */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s; /* Smooth hover effect */
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: #0056b3; /* Darker blue - you can change this */
+}
+
+
+#mission{
+    color: #0056b3;
+}

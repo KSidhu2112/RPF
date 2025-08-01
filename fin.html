@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Bridge</title>
+    <link rel="stylesheet" href="fin.css">
+    <link rel="icon" type="image/png" href="https://img.freepik.com/premium-photo/world-food-day-celebrating-global-food-sustainability_1164885-8095.jpg">
+</head>
+<body>
+    
+
+
+    <body>
+        <nav class="navbar">
+            <h1>Share & Care</h1>
+            <h1 class="care">Welcome to Care Bride</h1>
+            <div class="nav-container">
+                
+                <button class="cross-btn" aria-label="Toggle Navigation">👤</button>
+                <div class="menu" id="menu">
+                    <div class="auth-buttons">
+                        <button class="auth-btn" onclick="openAuthModal('login')">Login</button>
+                        <button class="auth-btn" onclick="openAuthModal('register')">Register</button>
+                    </div>
+                    <div class="nav">
+                        <button class="btn_h" onclick="location.href='#Home'">Home</button>
+                        <button class="btn_h" onclick="location.href='#about'">About</button>
+                        <button class="btn_h">Contact Us</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Login</h3>
+                    <span class="close" onclick="closeAuthModal('login')">×</span>
+                </div>
+                <form onsubmit="handleAuth(event, 'login')">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%">Login</button>
+                    <div class="auth-footer">
+                        Don't have an account?
+                        <a href="#" onclick="switchAuthModal('login', 'register')">Register here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    
+        <div id="registerModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Create Account</h3>
+                    <span class="close" onclick="closeAuthModal('register')">×</span>
+                </div>
+                <form onsubmit="handleAuth(event, 'register')">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <input type="password" id="register-confirm" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%">Create Account</button>
+                    <div class="auth-footer">
+                        Already have an account?
+                        <a href="#" onclick="switchAuthModal('register', 'login')">Login here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    
+        <section class="hero" id="Home">
+            <div class="hero-content">
+                <h2>Make a Difference Today</h2>
+                <p>Join our mission to redistribute resources and create a more equitable society. Your donations can help bridge the gap and improve lives.</p>
+                <a href="#donate" class="btn">Start Donating</a>
+                <a href="recivingmodel.html" class="btn" target="_blank">Begin Receiving</a>
+            </div>
+        </section>
+
+        <section class="about-us" id="about">
+
+            <h1 id="mission">Our Mission</h1>
+            <h3>We believe that everyone deserves access to nutritional knowledge. By donating cookbooks and food-related educational materials, we empower individuals and families to prepare healthy, affordable meals and build better lives.</h3>
+            <!-- <a href="MoneyDonation.html" target="_blank"><button>Learn More About Us -></button></a> -->
+        </section>
+    
+        
+        <section id="donate" class="donation-grid">
+            <div class="donation-card">
+                <i class="fas fa-book icon"></i>
+                <h3>Education</h3>
+                <p>Donate books, school supplies, and learning materials to help students in need.</p>
+                <a href="educationdonation.html" target="_blank">
+                    <button class="btn" onclick="openModal('education')">Donate Education Materials</button>
+                  </a>
+            </div>
+            <div class="donation-card">
+                <i class="fas fa-utensils icon"></i>
+                <h3>Food</h3>
+                <p>Contribute non-perishable food items to support families facing food insecurity.</p>
+                <!-- <button class="btn" onclick="openModal('food')">Donate Food</button> -->
+                <a href="fooddonation.html" target="_blank">
+                    <button class="btn" onclick="openModal('education')">Donate Food</button>
+                </a>
+            </div>
+            <div class="donation-card">
+                <i class="fas fa-tshirt icon"></i>
+                <h3>Clothing</h3>
+                <p>Share gently used clothing to help those in need stay warm and dignified.</p>
+                <!-- <button class="btn" onclick="openModal('clothing')">Donate Clothing</button> -->
+                <a href="clothsdonation.html" target="_blank">
+                    <button class="btn" onclick="openModal('education')">Donate Clothing</button>
+                </a>
+            </div>
+            <!-- <div class="donation-card">
+                <i class="fas fa-football-ball icon"></i>
+                <h3>Sports Equipment</h3>
+                <p>Donate sports gear to promote physical activity and team building.</p>
+                <button class="btn" onclick="openModal('sports')">Donate Sports Equipment</button>
+            </div> -->
+        </section>
+    
+        <!-- <div id="donationModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">×</span>
+                <h3 id="modalTitle">Make a Donation</h3>
+                <form id="donationForm" onsubmit="submitDonation(event)">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="items">Items to Donate:</label>
+                        <textarea id="items" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Submit Donation</button>
+                </form> -->
+                <!-- <div id="success-message">
+                    Thank you for your donation! We'll contact you soon with next steps.
+                </div>
+                 <div class="payment-options" id="paymentOptions" style="display:none;">
+                    <p>Choose your payment method:</p>
+                    <button onclick="showPaymentDetails('phonepe')">PhonePe</button>
+                    <button onclick="showPaymentDetails('googlepay')">Google Pay</button>
+                    <button onclick="showPaymentDetails('paypal')">PayPal</button>
+                </div>
+                <div id="paymentDetails" class="payment-details">
+                    <h3 id="paymentMethodTitle">Payment Details</h3>
+                    <div class="qr-code" id="qrCodeDisplay">
+                        <img src="" alt="QR Code" id="qrCodeImage">
+                    </div>
+                    <div class="contact-info">
+                        <p><strong>Name:</strong> <span id="contactName"></span></p>
+                        <p><strong>Phone:</strong> <span id="contactPhone"></span></p>
+                        <p><strong>Email:</strong> <span id="contactEmail"></span></p>
+                        <p><strong>Additional Info:</strong> <span id="additionalInfo"></span></p>
+                    </div>
+                    <button class="back-button" onclick="backToPaymentOptions()">Back to Payment Options</button>
+                </div>
+            </div>
+        </div>
+     -->
+
+
+
+
+     <section class="about-us" id="about">
+
+        <h1 id="mission">Join Our Mission</h1>
+        <h3>"Join us in making a difference! Donate food, clothes, and support education to uplift lives and build a brighter future together."</h3>
+        <a href="MoneyDonation.html" target="_blank"><button>Join Our Mission -></button></a>
+    </section>
+
+
+
+        <footer>
+            <div class="footer-content">
+                <p>© 2025 Share & Care. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </footer>
+
+        <script src="fin.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload and Display Multiple Images</title>
+    <style>
+        #preview {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        #preview img {
+            max-width: 200px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload and Preview Images</h1>
+    <input type="file" id="fileInput" accept="image/*" multiple>
+    <div id="preview"></div>
+
+    <script>
+        const a=[];
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            const files = event.target.files;
+            const preview = document.getElementById('preview');
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+
+                    reader.onload = function(e) {
+                        const dataURL = e.target.result;
+                        console.log('Image Data URL:', dataURL);
+                        
+                        const img = document.createElement('img');
+                        img.src = dataURL;
+                        preview.appendChild(img);
+                    };
+
+                    reader.readAsDataURL(file);
+                }
+            }
+        });
+    </script>
+    <script src="cart.js"></script>
+</body>
+</html>
